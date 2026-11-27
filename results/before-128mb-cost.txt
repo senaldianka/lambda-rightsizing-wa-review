@@ -1,0 +1,3 @@
+
+GB-seconds per invocation: 1.0518
+Estimated cost per 1M invocations: $17.73
