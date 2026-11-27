@@ -44,3 +44,4 @@ env/
 # AWS credentials (never commit these)
 .aws/credentials
 samconfig.toml
+aws-well-architected-review-ledger/
