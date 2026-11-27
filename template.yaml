@@ -1,0 +1,33 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  Lambda rightsizing demo — compute-intensive workload at 128 MB baseline.
+
+Globals:
+  Function:
+    Runtime: python3.12
+    Architectures:
+      - x86_64
+
+Resources:
+
+  ComputeDemoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: compute-demo
+      Handler: handler.handler
+      CodeUri: src/compute_demo/
+      MemorySize: 128
+      Timeout: 30
+      Description: >
+        Generates a 100k-row synthetic CSV in memory, aggregates it,
+        and returns a JSON summary. Used to demonstrate Lambda rightsizing.
+      FunctionUrlConfig:
+        AuthType: NONE
+        InvokeMode: RESPONSE_STREAM
+
+Outputs:
+
+  ComputeDemoUrl:
+    Description: Public Function URL for compute-demo
+    Value: !GetAtt ComputeDemoFunctionUrl.FunctionUrl
