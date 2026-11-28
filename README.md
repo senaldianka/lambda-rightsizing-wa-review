@@ -37,7 +37,7 @@ The full report is in `reviews/wa-review-before.md` (run ID `20261127T000000Z-k7
 ## Reproduce
 ```bash
 sam build && sam deploy --guided
-URL="<your Function URL>"
+URL="https://<id>.lambda-url.<region>.on.aws/"   # replace with your own Function URL
 bash bench.sh "$URL" compute-demo before-128mb 500 10
 # change MemorySize, then: sam build && sam deploy
 bash bench.sh "$URL" compute-demo after-1792mb 500 10
