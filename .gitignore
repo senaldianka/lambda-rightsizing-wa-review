@@ -45,3 +45,4 @@ env/
 .aws/credentials
 samconfig.toml
 aws-well-architected-review-ledger/
+aws-well-architected-review-report.md
