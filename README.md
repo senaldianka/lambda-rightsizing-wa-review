@@ -2,8 +2,8 @@
 
 Entry for the **Let the Agent Review You** hackathon (AWS Builder Center).
 
-- **Video (under 3 min):** [VIDEO LINK]
-- **Article:** [ARTICLE LINK]
+- **Video (under 3 min):** https://youtu.be/Z66D-IxF7-w
+- **Article:** https://builder.aws.com/content/3MjVnyZ8ynw75DS7RXMr1pFQQ0Q/one-line-of-code-made-my-lambda-function-13x-times-faster
 
 ## What this is
 A CPU-bound Python Lambda (100,000-row CSV aggregation) behind a Function URL, deployed with AWS SAM in ap-southeast-2. I ran the Agent Toolkit Well-Architected Review skill (Cost Optimization pillar) on it, acted on finding **F03** (COST06-BP01 and COST06-BP02: memory never benchmarked against other sizes), and changed one line.
