@@ -2,7 +2,7 @@
 set -euo pipefail
 get()  { jq -r --arg f "$2" '.results[0][] | select(.field==$f) | .value' "results/$1-insights.json" | tr -d '\r'; }
 cost() { tr -d '\r' < "results/$1-cost.txt" | grep -o 'Estimated cost per 1M invocations: \$[0-9.]*' | grep -o '[0-9.]*$'; }
-ok()   { tr -d '\r' < "results/$1-hey.txt" | grep -o '\[200\] [0-9]*' | grep -o '[0-9]*$'; }
+ok()   { tr -d '\r' < "results/$1-hey.txt" | grep -oE '\[200\][[:space:]]+[0-9]+' | grep -oE '[0-9]+$'; }
 B=before-128mb; A=after-1792mb
 bb=$(get $B avg_billed_ms); ab=$(get $A avg_billed_ms)
 bc=$(cost $B); ac=$(cost $A)
